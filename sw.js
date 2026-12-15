@@ -1,6 +1,6 @@
-const CACHE='namma-v10-relative-'+self.registration.scope;
+const CACHE='namma-v11-studio-'+self.registration.scope;
 const base=self.registration.scope;
-const assets=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js'].map(p=>new URL(p,base).href);
+const assets=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js','enhance.js'].map(p=>new URL(p,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('namma-')&&k!==CACHE&&!k.startsWith('namma-v10-relative-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('namma-')&&k!==CACHE&&!k.startsWith('namma-v11-studio-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(base))return;const nav=e.request.mode==='navigate';if(!nav&&!assets.includes(e.request.url))return;const key=nav?new URL(new URL(e.request.url).pathname.endsWith('/privacy-policy.html')?'privacy-policy.html':'index.html',base).href:e.request.url;e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(key,r.clone());}return r;}).catch(()=>caches.open(CACHE).then(c=>c.match(key))));});
