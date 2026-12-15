@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.janasevaconnectt.twa",
+        "sha256_cert_fingerprints": ["7E:88:5A:D6:72:3A:1F:F2:5C:6A:05:05:EE:DC:7B:E1:3F:49:96:E3:B7:A7:56:75:4E:E2:C3:40:B5:33:C3:E0"]
+      }
+    }]
