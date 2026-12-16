@@ -1,0 +1,60 @@
+/* Namma Smart Seva: mobile-first, high contrast, task-focused. */
+.sswrap,.sslaunch{max-width:900px;margin:0 auto;color:#102744;line-height:1.5}
+.sswrap *,.sslaunch *{box-sizing:border-box}
+.sshero{padding:24px 22px;background:linear-gradient(125deg,#102744 0%,#21496b 100%);color:#fff;border-radius:21px;border:1px solid #c3a46a;margin:12px 0 16px;box-shadow:0 6px 20px #10274415}
+.ssbrand{font-size:11px;letter-spacing:.045em;font-weight:800;color:#f3d18d}
+.sshero h1{font-size:clamp(27px,6vw,42px);line-height:1.25;color:white;margin:12px 0 9px}
+.sshero p{color:#e6edf6;font-size:15px;margin:0 0 16px}
+.ssherobottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#e8eff7}
+.ssback,.ssactions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.sswrap .ssbtn,.sslaunch .ssbtn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;max-width:100%;white-space:normal;text-align:center;font:inherit;font-weight:700;font-size:13px;padding:10px 13px;border-radius:10px;margin:0;text-decoration:none;overflow-wrap:anywhere;background:#102744;color:#fff;border:1px solid #102744;cursor:pointer}
+.sswrap .ssgold,.sslaunch .ssgold{background:#e5ba69;border-color:#d2ae68;color:#102744}
+.sswrap .ssghost{background:#fff;color:#102744;border-color:#c3d1df}
+.sswrap .sslight{background:#ffffff12;border:1px solid #e1e9f5;color:#fff}
+.sswrap .ssbtn:focus-visible,.ssquick:focus-visible,.sstabs button:focus-visible,.sswrap input:focus-visible,.sswrap textarea:focus-visible{outline:3px solid #c19443;outline-offset:2px}
+.sstabs{display:grid!important;position:static!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:#e5edf4;border-radius:14px;padding:7px;margin:0 0 16px;box-shadow:none!important}
+.sstabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:63px;font:inherit;font-size:12px;font-weight:700;line-height:1.3;background:white;color:#24415f;border:1px solid transparent;border-radius:10px;padding:8px 4px;margin:0;white-space:normal;overflow-wrap:anywhere}
+.sstabs button span{font-size:18px;line-height:1.2}
+.sstabs .ssactive{background:#102744;color:#fff;border-color:#d7ac62}
+.sscard{background:white;border:1px solid #d8e3ec;border-radius:17px;margin:12px 0;padding:18px;box-shadow:0 4px 16px #10274408}
+.sscard h2{font-size:clamp(19px,5vw,24px);line-height:1.35;margin:0 0 8px;color:#102744}
+.sscard h3{font-size:16px;line-height:1.4;margin:19px 0 10px}
+.sswrap .sssub{color:#566b7c;font-size:14px;line-height:1.55;margin:6px 0 15px}
+.sswrap label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.sswrap input,.sswrap textarea{font:inherit;min-height:46px;width:100%;display:block;border:1px solid #b8c8d7;background:#fff;color:#102744;border-radius:11px;padding:12px;margin:5px 0 12px;overflow-wrap:anywhere}
+.sswrap textarea{resize:vertical}
+.ssgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.ssquick{min-height:70px;display:grid;grid-template-columns:25px minmax(0,1fr) 10px;align-items:center;gap:7px;text-align:left;font:inherit;color:#102744;background:#f5f8fb;border:1px solid #d2dfe9;border-radius:11px;padding:10px;margin:0;white-space:normal;overflow-wrap:anywhere}
+.ssquick span:first-child{font-size:20px;line-height:1.1}
+.ssquick strong{font-size:13px;line-height:1.35}
+.ssarrow{color:#856223;font-size:21px}
+.ssresult{display:flex;gap:12px;border:1px solid #d7e3ec;border-radius:13px;padding:14px;margin:9px 0;background:#f9fbfd}
+.ssbest{border-color:#c4a064;background:#fff9ec}
+.ssricon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;background:#e9eff5;border-radius:10px;font-size:20px}
+.ssrtext{min-width:0;flex:1}
+.ssrtext h3{margin:0 0 5px;font-size:16px;line-height:1.35}
+.ssrtext p{font-size:13px;color:#536a80;margin:6px 0 12px}
+.ssnote{background:#f3f8fc;border:1px solid #bfd5e7;border-left:4px solid #47729b;border-radius:10px;padding:13px;font-size:14px;margin:12px 0;overflow-wrap:anywhere}
+.sswarn{background:#fff5e7;border-color:#e6c088;border-left-color:#a76824}
+.ssnote p{margin:6px 0 0}
+.ssstatus{font-size:14px;font-weight:600;color:#1f6648;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0}
+.ssstatus:empty{display:none}
+.sslist{padding-left:22px;line-height:1.6;font-size:14px}
+.sslist li{margin:6px 0}
+.ssdategrid,.ssmetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.ssdate,.ssmetrics>div{display:flex;flex-direction:column;gap:7px;min-width:0;background:#f4f8fb;border:1px solid #d8e3ed;border-radius:11px;padding:12px;overflow-wrap:anywhere;font-size:13px}
+.ssdate strong{font-size:15px}
+.ssmetrics strong{font-size:30px;line-height:1.1;color:#237653}
+.ssdetails{margin:16px 0;border:1px solid #d3dee8;border-radius:11px;padding:12px}
+.ssdetails summary{cursor:pointer;font-weight:750}
+.ssscore{background:#102744;color:white;padding:17px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.ssfoot{font-size:12px;color:#586b7b;margin:16px 4px 24px}
+.sslaunch{display:flex;gap:15px;align-items:flex-start;background:#102744;color:#fff;border:1px solid #c5a263;border-radius:17px;padding:18px;margin:14px auto}
+.sslaunchicon{font-size:28px;color:#e5ba69;line-height:1.15;flex:none}
+.sslaunch h2{font-size:clamp(19px,4.8vw,26px);color:white;margin:0 0 4px}
+.sslaunch p{font-size:14px;line-height:1.45;color:#dce7f1;margin:0 0 10px}
+.sslarge{font-size:18px}
+.sslarge .sshero p,.sslarge .sssub,.sslarge .ssbtn,.sslarge .ssquick strong,.sslarge .sstabs button,.sslarge label,.sslarge .sslist,.sslarge .ssrtext p{font-size:16px}
+.sslarge .ssquick,.sslarge .ssbtn,.sslarge .sstabs button{min-height:58px}
+@media(min-width:700px){.sstabs{grid-template-columns:repeat(6,minmax(0,1fr))}.ssgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.ssmetrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.sscard,.sshero{padding:14px}.ssquick{grid-template-columns:22px minmax(0,1fr)}.ssarrow{display:none}.ssgrid{grid-template-columns:1fr}}
