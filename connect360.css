@@ -40,3 +40,16 @@
 .studio .prowork{padding:16px;background:#fff;border-radius:16px;color:#102744}
 .studio .protoolgrid button{margin:0!important}
 @media(max-width:380px){.prochoices,.protoolgrid{grid-template-columns:1fr}}
+#dayHelp,#sevaProPanel{scroll-margin-top:90px}
+#dayHelp .daylist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px}
+#dayHelp .daylist button{margin:0;display:flex;align-items:center;gap:12px;text-align:left;background:#f5f8fc;color:#102744;border:1px solid #d9e3ed;padding:14px 12px;line-height:1.4}
+#dayHelp .daylist button:hover,#dayHelp .daylist button:focus-visible{border-color:#a57a31;background:#fff8ec}
+#dayHelp .daylist button span:first-child{background:#193858;color:#f7d997;font-size:21px;min-width:38px;line-height:38px;border-radius:11px;text-align:center}
+#dayHelp .daylist button span:last-child{font-size:25px;margin-left:auto;color:#896628}
+#dayHelp small{display:block;font-size:.86em;color:#455a72;margin-top:4px}
+#dayHelp .daylink{color:#183a63;background:#eef3fa;font-weight:650;padding:10px;margin-top:12px}
+#dayHelp .daylarge :is(label,button,input,textarea,p){font-size:20px}
+#dayHelp .dayresult{border-top:3px solid #338161;margin-top:15px;padding:12px 0;scroll-margin:75px 0 110px}
+#dayHelp .dayresult textarea{font-size:16px;line-height:1.55}
+#dayHelp input{font-size:16px}
+#daystatus{color:#92391d}#dayfeedback{color:#215e49}
