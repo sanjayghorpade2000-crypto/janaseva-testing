@@ -53,3 +53,36 @@
 #dayHelp .dayresult textarea{font-size:16px;line-height:1.55}
 #dayHelp input{font-size:16px}
 #daystatus{color:#92391d}#dayfeedback{color:#215e49}
+
+/* Clear, task-first navigation for residents who are new to digital tools. */
+.studio-simple .nhero{padding:16px 18px;margin:8px 0 12px}
+.studio-simple .nhero h1{font-size:clamp(21px,5vw,32px);margin:6px 0}
+.studio-simple .nhero small{font-size:12px}
+.studio-simple .nhero p{font-size:15px}
+.studio-simple .ncard{padding:16px;margin:10px 0}
+.studio-simple .ncard h2{margin-bottom:12px}
+.studio-simple .st-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;scroll-margin-top:80px}
+.studio-simple .st-toolbar button:last-child{margin-left:auto}
+.studio-simple .st-quiet{background:#edf2f8;color:#183451;font-weight:650;border:1px solid #d6e1ec;padding:9px 13px;font-size:14px}
+.studio-simple .studio-categories,.studio-simple .studio-tasklist{display:grid;gap:9px;grid-template-columns:1fr}
+.studio-simple .studio-option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0;padding:12px 13px;background:#f7f9fc;color:#102744;border:1px solid #d2deea;border-radius:12px;min-height:64px;line-height:1.4}
+.studio-simple .studio-option strong{font-size:16px;font-weight:750;display:block}
+.studio-simple .studio-option small{display:block;font-size:13px;color:#4b6078;margin-top:3px;line-height:1.4}
+.studio-simple .st-icon{display:grid;place-items:center;border-radius:10px;width:42px;height:42px;flex:0 0 42px;background:#193858;color:#f4d38d;font-size:24px;font-weight:700}
+.studio-simple .st-chevron{margin-left:auto;font-size:24px;color:#896628}
+.studio-simple .studio-ai-entry{border-top:1px solid #dce5ee;margin-top:14px;padding-top:14px}
+.studio-simple .studio-ai-entry .studio-option{background:#fff8e9;border-color:#dbc38e}
+.studio-simple .studio-option:focus-visible,.studio-simple .studio-option:hover{outline:2px solid #c69b50;outline-offset:1px}
+.studio-simple .st-hint{font-size:14px;color:#51657c;display:block;line-height:1.5;margin:5px 0 12px}
+.studio-simple .st-primary{display:block;width:100%;margin:12px 0;font-size:16px;padding:13px}
+.studio-simple .st-extra{background:#f7f9fc;margin:12px 0;padding:10px;font-size:14px}
+.studio-simple .st-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.studio-simple .st-actions button{margin:0}
+.studio-simple .dayresult{border-top:3px solid #338161;margin-top:15px;padding-top:12px;scroll-margin-top:90px}
+.studio-simple .st-sample{display:block;color:#7a5a23;font-size:13px;margin-bottom:8px}
+.studio-simple .prowork{border-top:none;padding:16px}
+.studio-simple input,.studio-simple select,.studio-simple textarea{font-size:16px}
+.studio-simple [hidden]{display:none!important}
+.studio-simple.studio-large :is(button,label,textarea,input,select,summary,p,.studio-option strong){font-size:19px}
+.studio-simple.studio-large :is(small,.st-hint,.studio-option small){font-size:16px}
+@media(min-width:650px){.studio-simple .studio-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}

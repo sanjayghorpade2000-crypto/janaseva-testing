@@ -1,4 +1,4 @@
-const CACHE='namma-studio-20261217e-'+self.registration.scope;
+const CACHE='namma-simple-studio-20261217f-'+self.registration.scope;
 const base=self.registration.scope;
 const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js','enhance.js','connect360.css','digital365-data.js','connect360.js','qr.js','imagepdf.js','smartseva.js','smartseva.css','cybershield.js','cybershield.css','qr-read.js'];
 const assets=files.map(p=>new URL(p,base).href);
