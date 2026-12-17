@@ -1,6 +1,6 @@
-const CACHE='namma-smartseva-20261216d-'+self.registration.scope;
+const CACHE='namma-connect360-github-20261216b-'+self.registration.scope;
 const base=self.registration.scope;
-const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js','enhance.js','connect360.css','digital365-data.js','connect360.js','qr.js','imagepdf.js','smartseva.js','smartseva.css'];
+const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js','enhance.js','connect360.css','digital365-data.js','connect360.js','qr.js','imagepdf.js'];
 const assets=files.map(p=>new URL(p,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('namma-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
