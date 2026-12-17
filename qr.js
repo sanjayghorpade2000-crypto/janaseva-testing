@@ -1243,4 +1243,4 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 module.exports = QRCode;
 
-}},cache={};function req(n){n=n.replace(/^\.\//,"");if(cache[n])return cache[n].exports;const m=cache[n]={exports:{}};mods[n](req,m,m.exports);return m.exports}return req("index")})();
+}},cache={};function req(n){n=n.replace(/^\.\//,"");if(cache[n])return cache[n].exports;const m=cache[n]={exports:{}};mods[n](req,m,m.exports);return m.exports}const encoder=req("index");encoder.decoderTools={util:req("QRUtil"),blocks:req("QRRSBlock"),poly:req("QRPolynomial")};return encoder})();
