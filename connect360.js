@@ -66,7 +66,7 @@ const studioGroups=[
 let studioMode='menu',studioGroup=0,studioLarge=false,aiContext='';
 const studioScroll=()=>$('studioStart')?.scrollIntoView({block:'start'});
 const studioOption=(icon,title,hint,act)=>'<button class="studio-option" type="button" onclick="'+act+'">'+(icon?'<span class="st-icon" aria-hidden="true">'+icon+'</span>':'')+'<span><strong>'+E(t(...title))+'</strong>'+(hint?'<small>'+E(t(...hint))+'</small>':'')+'</span><span class="st-chevron" aria-hidden="true">›</span></button>';
-const studioNavBar=()=>'<div class="st-toolbar" id="studioStart">'+(studioMode!=='menu'?B('‹ All tasks','‹ ಎಲ್ಲ ಕೆಲಸಗಳು','studioNav.menu()','st-quiet'):'')+B(studioLarge?'Normal text':'Larger text',studioLarge?'ಸಾಮಾನ್ಯ ಅಕ್ಷರ':'ದೊಡ್ಡ ಅಕ್ಷರ','studioNav.size()','st-quiet')+'</div>';
+const studioNavBar=()=>'<div class="st-toolbar" id="studioStart">'+(studioMode!=='menu'?B('‹ Back','‹ ಹಿಂದಕ್ಕೆ','studioNav.menu()','st-quiet'):'')+B(studioLarge?'Normal text':'Larger text',studioLarge?'ಸಾಮಾನ್ಯ ಅಕ್ಷರ':'ದೊಡ್ಡ ಅಕ್ಷರ','studioNav.size()','st-quiet')+'</div>';
 const groupBack=()=>B('‹ Back to category','‹ ವಿಭಾಗಕ್ಕೆ ಹಿಂತಿರುಗಿ','studioNav.group('+studioGroup+')','st-quiet');
 const studioHome=()=>C('What do you need help with?','ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಬೇಕು?',
  '<div class="studio-categories">'+studioGroups.map((g,i)=>studioOption(g.icon,g.title,g.hint,'studioNav.group('+i+')')).join('')+'</div><div class="studio-ai-entry">'+studioOption('✦',['Ask with AI','AI ಸಹಾಯ ಪಡೆಯಿರಿ'],['Prepare a question for ChatGPT or Gemini','ChatGPT ಅಥವಾ Geminiಗೆ ಪ್ರಶ್ನೆ ಸಿದ್ಧಪಡಿಸಿ'],'studioNav.ask()')+'</div>');
@@ -88,15 +88,90 @@ return C('Ask with AI','AI ಸಹಾಯ ಪಡೆಯಿರಿ',
  B('My saved questions','ನನ್ನ ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು','studioNav.saved()','st-quiet'));
 }
 const savedQuestions=()=>C('My saved questions','ನನ್ನ ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು',db.prompts.length?db.prompts.map((s,i)=>'<details><summary>'+E(s.slice(0,80))+'</summary><pre>'+E(s)+'</pre>'+B('Open','ತೆರೆಯಿರಿ','n360.loadPrompt('+i+')')+B('Delete','ಅಳಿಸಿ','n360.delPrompt('+i+')')+'</details>').join(''):P('Save a question from the AI screen to see it here.','AI ವಿಭಾಗದಲ್ಲಿ ಪ್ರಶ್ನೆಯನ್ನು ಉಳಿಸಿದರೆ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.'))+B('‹ Back to AI','‹ AI ವಿಭಾಗಕ್ಕೆ','studioNav.ask()','st-quiet');
+// Everyday AI Studio: start with a need, not a list of technologies.
+const easy = {
+ query:'', searched:false, messageType:0, message:'', when:'', messageResult:'',
+ question:'', questionResult:'', lesson:0, status:''
+};
+const EB=(a,b,act,cls='')=>B(a,b,E(act),cls);
+const easyTasks=[
+ ['✎','Write a message','ಸಂದೇಶ ಬರೆಯಿರಿ','WhatsApp, invitation, reminder','ವಾಟ್ಸಾಪ್, ಆಹ್ವಾನ, ಜ್ಞಾಪನೆ','easyStudio.open("message")',/message|whatsapp|invite|invitation|thank|remind|ಸಂದೇಶ|ಆಹ್ವಾನ|ಜ್ಞಾಪನೆ/i],
+ ['▤','Write an application','ಅರ್ಜಿ ಬರೆಯಿರಿ','Request or complaint letter','ವಿನಂತಿ ಅಥವಾ ದೂರು ಪತ್ರ','studioNav.draft(0)',/letter|application|request|complaint|ಅರ್ಜಿ|ಪತ್ರ|ದೂರು/i],
+ ['₹','Compare shop prices','ಅಂಗಡಿ ಬೆಲೆ ಹೋಲಿಸಿ','Find the better value','ಯಾವುದು ಕಡಿಮೆ ಬೆಲೆ','dayHelp.pick(1)',/grocery|groceries|compare|price|shopping|ದಿನಸಿ|ಬೆಲೆ|ಖರೀದಿ/i],
+ ['Aa','Speak simple English','ಸರಳ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಿ','Useful phrases with pronunciation','ಉಪಯುಕ್ತ ವಾಕ್ಯಗಳು ಮತ್ತು ಉಚ್ಚಾರಣೆ','easyStudio.open("english")',/english|speak|conversation|ಇಂಗ್ಲಿಷ್|ಮಾತನಾಡ/i],
+ ['₹','Check my wages','ಕೂಲಿ ಲೆಕ್ಕ','Days, wages and advance','ದಿನ, ಕೂಲಿ ಮತ್ತು ಮುಂಗಡ','dayHelp.pick(0)',/wage|salary|advance|labour|ಕೂಲಿ|ಮುಂಗಡ|ಸಂಬಳ/i],
+ ['↗','Ask about a job','ಕೆಲಸದ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ','Prepare an enquiry','ವಿಚಾರಣೆ ಸಿದ್ಧಪಡಿಸಿ','dayHelp.pick(7)',/job|work|vacancy|ಕೆಲಸ|ಉದ್ಯೋಗ/i],
+ ['✓','Practice an interview','ಸಂದರ್ಶನ ಅಭ್ಯಾಸ','Practice common questions','ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ','studioNav.draft(1)',/interview|ಸಂದರ್ಶನ/i],
+ ['✎','Report a local problem','ಸ್ಥಳೀಯ ಸಮಸ್ಯೆ ತಿಳಿಸಿ','Water, streetlights or roads','ನೀರು, ಬೀದಿದೀಪ ಅಥವಾ ರಸ್ತೆ','dayHelp.pick(2)',/water|streetlight|road|garbage|waste|ನೀರು|ರಸ್ತೆ|ಕಸ|ಬೀದಿದೀಪ/i],
+ ['▤','School leave letter','ಶಾಲಾ ರಜೆ ಪತ್ರ','Send a request to the teacher','ಶಿಕ್ಷಕರಿಗೆ ವಿನಂತಿ','dayHelp.pick(3)',/school|leave|teacher|ಶಾಲೆ|ರಜೆ|ಶಿಕ್ಷಕ/i],
+ ['☀','Calculate crop sale','ಬೆಳೆ ಮಾರಾಟದ ಲೆಕ್ಕ','Sale amount and costs','ಮಾರಾಟ ಮೊತ್ತ ಮತ್ತು ವೆಚ್ಚ','dayHelp.pick(5)',/crop|farm|quintal|harvest|ಬೆಳೆ|ಕೃಷಿ|ಕ್ವಿಂಟಾಲ್/i],
+ ['✓','Prepare for an office visit','ಕಚೇರಿ ಭೇಟಿಗೆ ಸಿದ್ಧತೆ','What to ask before going','ಹೋಗುವ ಮೊದಲು ಕೇಳಬೇಕಾದವು','dayHelp.pick(6)',/office|panchayat|government|ಕಚೇರಿ|ಪಂಚಾಯಿತಿ|ಸರ್ಕಾರ/i],
+ ['%','Make a shop quotation','ಅಂಗಡಿ ದರಪಟ್ಟಿ','Estimate cost for a customer','ಗ್ರಾಹಕರಿಗೆ ಅಂದಾಜು ವೆಚ್ಚ','dayHelp.pick(4)',/quotation|estimate|customer|ದರಪಟ್ಟಿ|ಅಂದಾಜು/i],
+ ['▤','Make a study plan','ಕಲಿಕೆ ಯೋಜನೆ','Plan your learning','ನಿಮ್ಮ ಕಲಿಕೆಗೆ ಯೋಜನೆ','studioNav.draft(2)',/study|exam|learn|homework|ಓದು|ಪರೀಕ್ಷೆ|ಕಲಿಕೆ/i],
+ ['↗','Plan a small business','ಸಣ್ಣ ವ್ಯಾಪಾರ ಯೋಜನೆ','Start with a practical checklist','ಪ್ರಾಯೋಗಿಕ ಪಟ್ಟಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ','studioNav.draft(3)',/business|shop|startup|ವ್ಯಾಪಾರ|ಅಂಗಡಿ/i],
+ ['?','Understand a document','ದಾಖಲೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ','Questions to ask the issuing office','ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆಗಳು','studioNav.draft(4)',/document|form|certificate|ದಾಖಲೆ|ಪ್ರಮಾಣಪತ್ರ/i]
+];
+const easyButton=(i)=>{let x=easyTasks[i];return studioOption(x[0],[x[1],x[2]],[x[3],x[4]],'easyStudio.task('+i+')')};
+const easyStatus=()=>'<p class="easy-status" id="easyStatus" role="status" aria-live="polite">'+E(easy.status)+'</p>';
+function easyHome(){
+ let matches=easy.searched?easyTasks.map((x,i)=>x[6].test(easy.query)?i:-1).filter(i=>i>=0).sort((a,b)=>[8,7,6,9,4].includes(b)-[8,7,6,9,4].includes(a)).slice(0,3):[];
+ return '<section class="ncard easy-intro"><h2>'+t('What do you need today?','ಇಂದು ನಿಮಗೆ ಏನು ಬೇಕು?')+'</h2><p>'+t('Type or speak in your own language. Avoid private information.','ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಿರಿ ಅಥವಾ ಮಾತನಾಡಿ. ಖಾಸಗಿ ಮಾಹಿತಿ ನೀಡಬೇಡಿ.')+'</p><form onsubmit="easyStudio.find();return false"><label class="easy-input-label" for="easyQuery">'+t('Tell us what you want to do','ನೀವು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?')+'</label><textarea id="easyQuery" rows="2" maxlength="500" oninput="easyStudio.set(\'query\',this.value)" placeholder="'+E(t('Example: I need a school leave letter','ಉದಾಹರಣೆ: ನನಗೆ ಶಾಲಾ ರಜೆ ಪತ್ರ ಬೇಕು'))+'">'+E(easy.query)+'</textarea><div class="easy-row">'+EB('Speak','ಮಾತನಾಡಿ','easyStudio.voice("query")','st-quiet')+'<button class="ngold" type="submit">'+t('Find help','ಸಹಾಯ ಪಡೆಯಿರಿ')+'</button></div></form>'+easyStatus()+
+ (easy.searched?'<div class="easy-matches"><h3>'+t(matches.length?'Suggested help':'Use an AI service for this question',matches.length?'ನಿಮಗೆ ಸೂಕ್ತ ಸಹಾಯ':'ಈ ಪ್ರಶ್ನೆಗೆ AI ಸೇವೆ ಬಳಸಿ')+'</h3>'+matches.map(easyButton).join('')+studioOption('✦',['Ask AI about this','ಇದರ ಬಗ್ಗೆ AI ಕೇಳಿ'],['Prepare this question for ChatGPT or Gemini','ChatGPT ಅಥವಾ Geminiಗೆ ಪ್ರಶ್ನೆ ಸಿದ್ಧಪಡಿಸಿ'],'easyStudio.fromQuery()')+'</div>':'')+'</section>'+
+ '<section class="ncard easy-actions"><h2>'+t('Popular everyday tasks','ದಿನನಿತ್ಯದ ಉಪಯುಕ್ತ ಕೆಲಸಗಳು')+'</h2><div class="studio-tasklist">'+[0,1,2,3].map(easyButton).join('')+studioOption('✦',['Ask any question','ಯಾವುದೇ ಪ್ರಶ್ನೆ ಕೇಳಿ'],['Get help from ChatGPT or Gemini','ChatGPT ಅಥವಾ Gemini ಸಹಾಯ ಪಡೆಯಿರಿ'],E('easyStudio.open("question")'))+'</div><details class="easy-more"><summary>'+t('More everyday tasks','ಇನ್ನಷ್ಟು ದಿನನಿತ್ಯದ ಕೆಲಸಗಳು')+'</summary><div class="studio-tasklist">'+easyTasks.slice(4).map((_,i)=>easyButton(i+4)).join('')+'</div>'+EB('AI question templates','AI ಪ್ರಶ್ನೆಯ ಮಾದರಿಗಳು','studioNav.ask()','st-quiet')+EB('My saved questions','ನನ್ನ ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು','studioNav.saved()','st-quiet')+'</details></section>';
+}
+const messageKinds=[['Simple request','ಸರಳ ವಿನಂತಿ'],['School or work leave','ಶಾಲೆ ಅಥವಾ ಕೆಲಸಕ್ಕೆ ರಜೆ'],['Invitation','ಆಹ್ವಾನ'],['Polite reminder','ವಿನಯಪೂರ್ವಕ ಜ್ಞಾಪನೆ'],['Thank you','ಧನ್ಯವಾದ']];
+const messageExamples=[['Could you confirm the meeting time?','ಸಭೆಯ ಸಮಯವನ್ನು ಖಚಿತಪಡಿಸಬಹುದೇ?'],['Family function','ಕುಟುಂಬದ ಕಾರ್ಯಕ್ರಮ'],['Community meeting','ಸಮುದಾಯ ಸಭೆ'],['Please return the borrowed book','ದಯವಿಟ್ಟು ಪಡೆದ ಪುಸ್ತಕ ಹಿಂತಿರುಗಿಸಿ'],['Helping with our event','ನಮ್ಮ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಸಹಾಯ ಮಾಡಿದ್ದಕ್ಕಾಗಿ']];
+function easyDraft(){
+ const labels=[['What do you want to ask?','ನೀವು ಏನು ಕೇಳಲು ಬಯಸುತ್ತೀರಿ?'],['Why do you need leave?','ರಜೆ ಏಕೆ ಬೇಕು?'],['What is the occasion?','ಯಾವ ಕಾರ್ಯಕ್ರಮ?'],['What do you want to remind them about?','ಯಾವ ವಿಷಯ ನೆನಪಿಸಬೇಕು?'],['What are you thankful for?','ಯಾವುದಕ್ಕಾಗಿ ಧನ್ಯವಾದ ಹೇಳಲು ಬಯಸುತ್ತೀರಿ?']];
+ return C('Write a message','ಸಂದೇಶ ಬರೆಯಿರಿ','<label>'+t('Choose message type','ಸಂದೇಶದ ಪ್ರಕಾರ ಆಯ್ಕೆ ಮಾಡಿ')+'<select id="easyMessageType" onchange="easyStudio.kind(this.value)">'+messageKinds.map((x,i)=>'<option value="'+i+'" '+(easy.messageType===i?'selected':'')+'>'+t(...x)+'</option>').join('')+'</select></label><label>'+t(...labels[easy.messageType])+'<textarea id="easyMessage" rows="2" maxlength="500" oninput="easyStudio.set(\'message\',this.value)" placeholder="'+E(t(...messageExamples[easy.messageType]))+'">'+E(easy.message)+'</textarea></label><label>'+t('Date, time or place (optional)','ದಿನಾಂಕ, ಸಮಯ ಅಥವಾ ಸ್ಥಳ (ಐಚ್ಛಿಕ)')+'<input id="easyWhen" maxlength="120" oninput="easyStudio.set(\'when\',this.value)" value="'+E(easy.when)+'" placeholder="'+E(t('Example: Sunday, 5 PM','ಉದಾಹರಣೆ: ಭಾನುವಾರ, ಸಂಜೆ 5'))+'"></label>'+EB('Try an example','ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ','easyStudio.example()','st-quiet')+EB('Create message','ಸಂದೇಶ ರಚಿಸಿ','easyStudio.buildMessage()','ngold st-primary')+easyOutput('message')+easyStatus())
+}
+function easyQuestion(){
+ return C('Ask any question','ಯಾವುದೇ ಪ್ರಶ್ನೆ ಕೇಳಿ',P('Write in Kannada or English. This app prepares a question; ChatGPT or Gemini answers it online. Do not include private details.','ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ. ಈ ಆಪ್ ಪ್ರಶ್ನೆ ಸಿದ್ಧಪಡಿಸುತ್ತದೆ; ChatGPT ಅಥವಾ Gemini ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಉತ್ತರಿಸುತ್ತದೆ. ಖಾಸಗಿ ವಿವರ ಸೇರಿಸಬೇಡಿ.')+'<label>'+t('What do you want to know?','ನಿಮಗೆ ಏನು ತಿಳಿಯಬೇಕು?')+'<textarea id="easyQuestion" rows="3" maxlength="1500" oninput="easyStudio.set(\'question\',this.value)" placeholder="'+E(t('Example: Explain how to prepare for an interview.','ಉದಾಹರಣೆ: ಸಂದರ್ಶನಕ್ಕೆ ಸಿದ್ಧತೆ ಹೇಗೆ?'))+'">'+E(easy.question)+'</textarea></label>'+EB('Speak','ಮಾತನಾಡಿ','easyStudio.voice("question")','st-quiet')+EB('Prepare question','ಪ್ರಶ್ನೆ ಸಿದ್ಧಪಡಿಸಿ','easyStudio.buildQuestion()','ngold st-primary')+easyOutput('question')+easyStatus())
+}
+function easyOutput(kind){let value=easy[kind+'Result'];return '<div id="easyResult" class="easy-result" '+(value?'':'hidden')+'><h3>'+t(kind==='message'?'Your message is ready':'Your question is ready',kind==='message'?'ನಿಮ್ಮ ಸಂದೇಶ ಸಿದ್ಧವಾಗಿದೆ':'ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಸಿದ್ಧವಾಗಿದೆ')+'</h3><textarea id="easyOutput" rows="5" aria-label="'+t('Your text','ನಿಮ್ಮ ಪಠ್ಯ')+'" oninput="easyStudio.edit(\''+kind+'\',this.value)">'+E(value)+'</textarea>'+P(kind==='message'?'Check the details, then copy or share. Nothing is sent automatically.':'Copy, open ChatGPT or Gemini and paste your question. Verify the answer.',kind==='message'?'ವಿವರ ಪರಿಶೀಲಿಸಿ ನಂತರ ನಕಲಿಸಿ ಅಥವಾ ಹಂಚಿ. ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಳುಹಿಸುವುದಿಲ್ಲ.':'ನಕಲಿಸಿ, ChatGPT ಅಥವಾ Gemini ತೆರೆದು ಪ್ರಶ್ನೆಯನ್ನು ಅಂಟಿಸಿ. ಉತ್ತರ ಪರಿಶೀಲಿಸಿ.')+'<div class="easy-row">'+EB('Copy','ನಕಲಿಸಿ','easyStudio.copy("'+kind+'")','ngold')+ (kind==='message'?EB('Share','ಹಂಚಿಕೊಳ್ಳಿ','easyStudio.share("message")','st-quiet'):A('Open ChatGPT','ChatGPT ತೆರೆಯಿರಿ','https://chatgpt.com/'))+'</div>'+(kind==='question'?A('Open Gemini','Gemini ತೆರೆಯಿರಿ','https://gemini.google.com/'):'')+'<details class="st-extra"><summary>'+t('More options','ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು')+'</summary>'+EB('Listen','ಆಲಿಸಿ','easyStudio.read("'+kind+'")')+EB('Download','ಡೌನ್‌ಲೋಡ್','easyStudio.download("'+kind+'")')+(kind==='question'?EB('Save question','ಪ್ರಶ್ನೆ ಉಳಿಸಿ','easyStudio.save()'):'')+'</details></div>'}
+const easyLessons=[
+ [['At a shop','ಅಂಗಡಿಯಲ್ಲಿ'],[['How much does this cost?','ಇದರ ಬೆಲೆ ಎಷ್ಟು?'],['Can I get a smaller pack?','ಚಿಕ್ಕ ಪ್ಯಾಕ್ ಸಿಗುತ್ತದೆಯೇ?'],['Please give me a bill.','ದಯವಿಟ್ಟು ಬಿಲ್ ಕೊಡಿ.'],['Thank you.','ಧನ್ಯವಾದಗಳು.']]],
+ [['At an office','ಕಚೇರಿಯಲ್ಲಿ'],[['Which form do I need?','ನನಗೆ ಯಾವ ಅರ್ಜಿ ಬೇಕು?'],['Which documents should I bring?','ಯಾವ ದಾಖಲೆಗಳನ್ನು ತರಬೇಕು?'],['When can I come again?','ಮತ್ತೆ ಯಾವಾಗ ಬರಬಹುದು?'],['Please explain this in simple words.','ದಯವಿಟ್ಟು ಇದನ್ನು ಸರಳವಾಗಿ ವಿವರಿಸಿ.']]],
+ [['At a workplace','ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ'],[['I am interested in this job.','ನನಗೆ ಈ ಕೆಲಸದಲ್ಲಿ ಆಸಕ್ತಿ ಇದೆ.'],['I can learn quickly.','ನಾನು ಬೇಗ ಕಲಿಯಬಲ್ಲೆ.'],['Could you explain the work?','ಕೆಲಸವನ್ನು ವಿವರಿಸಬಹುದೇ?'],['When should I start?','ನಾನು ಯಾವಾಗ ಪ್ರಾರಂಭಿಸಬೇಕು?']]],
+ [['Travel','ಪ್ರಯಾಣ'],[['Where is the bus stop?','ಬಸ್ ನಿಲ್ದಾಣ ಎಲ್ಲಿದೆ?'],['Does this bus go to Bagalkot?','ಈ ಬಸ್ ಬಾಗಲಕೋಟೆಗೆ ಹೋಗುತ್ತದೆಯೇ?'],['How much is the ticket?','ಟಿಕೆಟ್ ಬೆಲೆ ಎಷ್ಟು?'],['Please tell me when we arrive.','ನಾವು ತಲುಪಿದಾಗ ದಯವಿಟ್ಟು ತಿಳಿಸಿ.']]],
+ [['Everyday conversation','ದಿನನಿತ್ಯದ ಮಾತುಕತೆ'],[['Good morning. How are you?','ಶುಭೋದಯ. ನೀವು ಹೇಗಿದ್ದೀರಿ?'],['I am doing well.','ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ.'],['Could you help me?','ನನಗೆ ಸಹಾಯ ಮಾಡಬಹುದೇ?'],['Nice to meet you.','ನಿಮ್ಮನ್ನು ಭೇಟಿಯಾಗಿ ಸಂತೋಷವಾಯಿತು.']]]
+];
+function easyEnglish(){return C('Speak simple English','ಸರಳ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಿ',P('Listen to the sentence, read its Kannada meaning and say it aloud.','ವಾಕ್ಯ ಆಲಿಸಿ, ಕನ್ನಡ ಅರ್ಥ ಓದಿ ಮತ್ತು ಜೋರಾಗಿ ಹೇಳಿ.')+'<label>'+t('Where do you want to speak English?','ನೀವು ಎಲ್ಲಿ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಬೇಕು?')+'<select onchange="easyStudio.lesson(this.value)">'+easyLessons.map((x,i)=>'<option value="'+i+'" '+(i===easy.lesson?'selected':'')+'>'+t(...x[0])+'</option>').join('')+'</select></label><div class="easy-phrases">'+easyLessons[easy.lesson][1].map((x,i)=>'<div><strong lang="en">'+E(x[0])+'</strong><p lang="kn">'+E(x[1])+'</p>'+EB('▶ Listen','▶ ಆಲಿಸಿ','easyStudio.phrase('+i+')','st-quiet')+'</div>').join('')+'</div>'+easyStatus())}
+const easySay=(s,lang)=>{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return easyStudio.feedback(t('Audio is not available on this browser.','ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ.'));window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang=lang;u.rate=.85;u.onerror=()=>easyStudio.feedback(t('Audio could not play.','ಧ್ವನಿ ಪ್ಲೇ ಆಗಲಿಲ್ಲ.'));window.speechSynthesis.speak(u)};
+window.easyStudio={
+ open(mode){if(!['message','question','english'].includes(mode))return;easy.status='';changeStudio('easy-'+mode)},
+ task(i){if(!easyTasks[i])return;let act=easyTasks[i][5];studioGroup=({1:1,2:0,4:0,5:2,6:2,7:1,8:1,9:3,10:1,11:3,12:2,13:3,14:1})[i]||0;if(i===0)return this.open('message');if(i===3)return this.open('english');let match=act.match(/^(dayHelp\.pick|studioNav\.draft)\((\d+)\)$/);if(match){if(match[1]==='dayHelp.pick')dayHelp.pick(+match[2]);else studioNav.draft(+match[2])}},
+ set(k,x){if(!['query','message','when','question'].includes(k))return;easy[k]=String(x).slice(0,k==='query'||k==='message'?500:k==='when'?120:1500);if(k==='query'){easy.searched=false;let el=document.querySelector?.('.easy-matches');if(el)el.hidden=true}else{easy[k==='question'?'questionResult':'messageResult']='';if($('easyResult'))$('easyResult').hidden=true}},
+ find(){if(!easy.query.trim())return this.feedback(t('Write what you need first.','ಮೊದಲು ನಿಮಗೆ ಬೇಕಾದುದನ್ನು ಬರೆಯಿರಿ.'));easy.searched=true;easy.status='';ai();document.querySelector?.('.easy-matches')?.scrollIntoView({block:'nearest'})},
+ fromQuery(){easy.question=easy.query;easy.questionResult='';this.open('question')},
+ kind(x){let i=Number(x);if(!messageKinds[i])return;easy.messageType=i;easy.messageResult='';easy.status='';ai()},
+ example(){if(easy.message&&!confirm(t('Replace your text with an example?','ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಉದಾಹರಣೆಯಿಂದ ಬದಲಾಯಿಸಬೇಕೇ?')))return;easy.message=t(...messageExamples[easy.messageType]);easy.when=t('Sunday, 5 PM','ಭಾನುವಾರ, ಸಂಜೆ 5');easy.messageResult='';ai()},
+ buildMessage(){let x=easy.message.trim(),w=easy.when.trim();if(!x)return this.feedback(t('Enter a short detail first.','ಮೊದಲು ಸಂಕ್ಷಿಪ್ತ ವಿವರ ನಮೂದಿಸಿ.'));let extra=w?'\n'+t('Details: ','ವಿವರ: ')+w:'';let lines=[t('Hello, '+x+' Thank you.','ನಮಸ್ಕಾರ, '+x+' ಧನ್ಯವಾದಗಳು.'),t('Hello, I would like to request leave. Reason: '+x+'.','ನಮಸ್ಕಾರ, ನನಗೆ ರಜೆ ನೀಡಲು ವಿನಂತಿಸುತ್ತೇನೆ. ಕಾರಣ: '+x+'.'),t('You are warmly invited to '+x+'. We look forward to seeing you.','ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ. ಕಾರ್ಯಕ್ರಮ: '+x+'. ನಿಮ್ಮ ಆಗಮನವನ್ನು ನಿರೀಕ್ಷಿಸುತ್ತೇವೆ.'),t('Hello, a friendly reminder: '+x+'. Thank you for your help.','ನಮಸ್ಕಾರ, ವಿನಯಪೂರ್ವಕ ಜ್ಞಾಪನೆ: '+x+'. ನಿಮ್ಮ ಸಹಾಯಕ್ಕೆ ಧನ್ಯವಾದಗಳು.'),t('Thank you for '+x+'. I truly appreciate your help.','ತುಂಬಾ ಧನ್ಯವಾದಗಳು. '+x+'. ನಿಮ್ಮ ಸಹಾಯವನ್ನು ಹೃತ್ಪೂರ್ವಕವಾಗಿ ಮೆಚ್ಚುತ್ತೇನೆ.')];easy.messageResult=lines[easy.messageType]+extra;easy.status='';ai();$('easyResult')?.scrollIntoView({block:'nearest'})},
+ buildQuestion(){let x=easy.question.trim();if(!x)return this.feedback(t('Write your question first.','ಮೊದಲು ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ.'));easy.questionResult=x+'\n\n'+t('Please explain in simple English, with practical steps. Ask if you need more information. Do not guess important facts.','ದಯವಿಟ್ಟು ಸರಳ ಕನ್ನಡದಲ್ಲಿ ಪ್ರಾಯೋಗಿಕ ಹಂತಗಳೊಂದಿಗೆ ವಿವರಿಸಿ. ಇನ್ನಷ್ಟು ಮಾಹಿತಿ ಬೇಕಿದ್ದರೆ ಕೇಳಿ. ಮುಖ್ಯ ಸಂಗತಿಗಳನ್ನು ಊಹಿಸಬೇಡಿ.');easy.status='';ai();$('easyResult')?.scrollIntoView({block:'nearest'})},
+ edit(k,x){if(['message','question'].includes(k))easy[k+'Result']=String(x).slice(0,3000)},
+ feedback(x){easy.status=x;let el=$('easyStatus');if(el)el.textContent=x},
+ async copy(k){let s=easy[k+'Result'];if(!s)return;try{await navigator.clipboard.writeText(s);this.feedback(t('Copied.','ನಕಲಿಸಲಾಗಿದೆ.'))}catch{$('easyOutput')?.focus();$('easyOutput')?.select();this.feedback(t('Select and copy the text.','ಪಠ್ಯ ಆಯ್ಕೆ ಮಾಡಿ ನಕಲಿಸಿ.'))}},
+ async share(k){let s=easy[k+'Result'];if(!s)return;try{if(navigator.share)await navigator.share({text:s});else await this.copy(k)}catch(e){if(e.name!=='AbortError')await this.copy(k)}},
+ read(k){let s=easy[k+'Result'];if(s)easySay(s,L?'kn-IN':'en-IN')},
+ download(k){let s=easy[k+'Result'];if(s)dl('janaseva-'+k+'.txt',s)},
+ save(){let s=easy.questionResult;if(!s)return;if(!db.prompts.includes(s)){if(db.prompts.length>=100)return this.feedback(t('Delete an older saved question first.','ಮೊದಲು ಹಳೆಯ ಉಳಿಸಿದ ಪ್ರಶ್ನೆ ಅಳಿಸಿ.'));db.prompts.push(s);persist()}this.feedback(t('Question saved on this device.','ಪ್ರಶ್ನೆ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.'))},
+ lesson(i){i=Number(i);if(!easyLessons[i])return;easy.lesson=i;ai()},
+ phrase(i){let x=easyLessons[easy.lesson][1][i];if(x)easySay(x[0],'en-IN')},
+ voice(k){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return this.feedback(t('Use your phone keyboard microphone if available.','ಸಾಧ್ಯವಾದರೆ ಫೋನ್ ಕೀಬೋರ್ಡ್ ಮೈಕ್ ಬಳಸಿ.'));if(!confirm(t('Speech may be sent to your browser’s recognition provider. Avoid private information. Continue?','ಧ್ವನಿ ಬ್ರೌಸರ್‌ನ ಗುರುತಿಸುವ ಸೇವೆಗೆ ಹೋಗಬಹುದು. ಖಾಸಗಿ ಮಾಹಿತಿ ಹೇಳಬೇಡಿ. ಮುಂದುವರಿಯಬೇಕೇ?')))return;let r=new R();r.lang=L?'kn-IN':'en-IN';r.onresult=e=>{let el=$(k==='query'?'easyQuery':'easyQuestion');if(el){el.value=e.results[0][0].transcript;this.set(k,el.value)}};r.onerror=()=>this.feedback(t('Voice typing unavailable; type instead.','ಧ್ವನಿ ಟೈಪಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ; ಬರೆಯಿರಿ.'));try{r.start()}catch{this.feedback(t('Voice typing unavailable.','ಧ್ವನಿ ಟೈಪಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ.'))}}
+};
+
 function ai(){
 let body=studioNavBar();
-if(studioMode==='menu')body+=studioHome();
+if(studioMode==='menu')body+=easyHome();
+else if(studioMode==='easy-message')body+=easyDraft();
+else if(studioMode==='easy-question')body+=easyQuestion();
+else if(studioMode==='easy-english')body+=easyEnglish();
 else if(studioMode==='group')body+=studioGroupPage();
-else if(studioMode==='everyday')body+=groupBack()+everyday();
-else if(studioMode==='draft')body+=groupBack()+proWrap();
+else if(studioMode==='everyday')body+=everyday();
+else if(studioMode==='draft')body+=proWrap();
 else if(studioMode==='saved')body+=savedQuestions();
 else body+=showAIQuestion();
-shell(t('NAMMA AI STUDIO 360°','ನಮ್ಮ AI ಸ್ಟುಡಿಯೋ 360°'),t('Simple help for everyday life','ದಿನನಿತ್ಯದ ಬದುಕಿಗೆ ಸರಳ ಸಹಾಯ'),body);
+shell(t('NAMMA AI STUDIO 360°','ನಮ್ಮ AI ಸ್ಟುಡಿಯೋ 360°'),t('Everyday help, in your language','ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ದಿನನಿತ್ಯದ ಸಹಾಯ'),body);
 }
 const studioInvalidate=()=>{aiResult='';if($('studioAIResult'))$('studioAIResult').hidden=true;if($('aioutput'))$('aioutput').value=''};
 const changeStudio=(mode)=>{window.speechSynthesis?.cancel();studioMode=mode;ai();studioScroll()};

@@ -1,6 +1,6 @@
-const CACHE='namma-simple-studio-20261217f-'+self.registration.scope;
+const CACHE='namma-everyday-help-20261217g-'+self.registration.scope;
 const base=self.registration.scope;
-const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js','enhance.js','connect360.css','digital365-data.js','connect360.js','qr.js','imagepdf.js','smartseva.js','smartseva.css','cybershield.js','cybershield.css','qr-read.js'];
+const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js','enhance.js','connect360.css?v=20261217g','digital365-data.js','connect360.js?v=20261217g','qr.js','imagepdf.js','smartseva.js?v=20261217g','smartseva.css','cybershield.js','cybershield.css','qr-read.js'];
 const assets=files.map(p=>new URL(p,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('namma-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

@@ -86,3 +86,30 @@
 .studio-simple.studio-large :is(button,label,textarea,input,select,summary,p,.studio-option strong){font-size:19px}
 .studio-simple.studio-large :is(small,.st-hint,.studio-option small){font-size:16px}
 @media(min-width:650px){.studio-simple .studio-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Everyday helper: make the primary question and direct actions easy to find. */
+.studio-simple .easy-intro{border:1px solid #e1c98f;background:#fffdf8;padding:18px}
+.studio-simple .easy-intro h2{font-size:clamp(21px,5vw,28px);margin:0 0 5px}
+.studio-simple .easy-intro p{margin:4px 0 12px;color:#51657c}
+.studio-simple .easy-input-label{font-weight:600;font-size:14px;margin-bottom:6px}
+.studio-simple .easy-intro textarea{margin:0;background:white;min-height:80px}
+.studio-simple .easy-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.studio-simple .easy-intro .easy-row button:last-child{flex:1;margin:0;min-width:125px}
+.studio-simple .easy-intro .easy-row button:first-child{margin:0}
+.studio-simple .easy-status:empty{display:none}
+.studio-simple .easy-status:not(:empty){color:#245d47;margin:10px 0 0;overflow-wrap:anywhere}
+.studio-simple .easy-matches{border-top:1px solid #dfceaa;margin-top:14px;padding-top:12px;display:grid;gap:8px}
+.studio-simple .easy-matches h3{font-size:16px;margin:0 0 4px}
+.studio-simple .easy-actions .studio-option{background:#fff;min-height:64px}
+.studio-simple .easy-more{margin:14px 0 0;padding:12px;border-color:#d6e2ec;background:#f6f8fb}
+.studio-simple .easy-more .studio-tasklist{margin-top:10px}
+.studio-simple .easy-result{border-top:3px solid #338161;margin-top:16px;padding-top:14px;scroll-margin-top:90px}
+.studio-simple .easy-result h3{color:#276748;margin:0 0 8px}
+.studio-simple .easy-result p{font-size:14px;color:#526478}
+.studio-simple .easy-phrases{display:grid;gap:10px}
+.studio-simple .easy-phrases>div{border:1px solid #d5e0ec;background:#f7f9fc;border-radius:12px;padding:14px}
+.studio-simple .easy-phrases strong{font-size:17px;color:#123250}
+.studio-simple .easy-phrases p{margin:5px 0 8px;color:#51657c}
+.studio-simple .easy-phrases button{margin:0}
+.studio-simple.studio-large .easy-phrases strong{font-size:21px}
+@media(max-width:400px){.studio-simple .easy-intro,.studio-simple .easy-actions{padding:14px}.studio-simple .easy-actions .studio-option{padding:10px}.studio-simple .easy-actions .st-icon{width:36px;height:36px;flex-basis:36px}}
