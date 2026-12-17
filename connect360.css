@@ -20,3 +20,23 @@
 .nresult:not(:empty){white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #b0cbbc;background:#effaf4;color:#1b5038;padding:16px;margin:14px 0;border-radius:12px}
 .n360 details,.nitem{border:1px solid #d8e3ed;padding:12px;margin:9px 0;border-radius:10px}.n360 summary{font-weight:650;cursor:pointer}.n360 pre{white-space:pre-wrap;overflow-wrap:anywhere}.nprivacy{font-size:13px;color:#53697e}.n360 progress{width:100%;height:14px;accent-color:#237754}.n360 [hidden]{display:none!important}.n360 button:focus-visible,.n360 a:focus-visible,.n360 input:focus-visible{outline:3px solid #cb9e43;outline-offset:2px}
 @media(max-width:370px){.nmodules{grid-template-columns:1fr}.nhero,.ncard{padding:14px}.nsmallgrid button{font-size:12px}}
+/* Action-first workbenches */
+.prowork{border-top:4px solid #be9651;overflow-wrap:anywhere}
+.prowork .proeyebrow{font-size:11px;font-weight:800;letter-spacing:.09em;color:#8a682c;margin-bottom:6px}
+.prowork h2{margin-bottom:5px}
+.prosub{font-size:14px;color:#53697e;margin:0 0 15px}
+.prochoices,.protoolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+.prochoices button,.protoolgrid button{min-height:50px;margin:0!important;border-radius:11px!important;border:1px solid #bccddd!important;white-space:normal;text-align:left;padding:11px!important;background:#eff4f9!important;color:#102744!important;line-height:1.4}
+.prochoices button.proselected,.prowork .proselected{background:#102744!important;color:white!important;border-color:#bf9651!important}
+.protoolgrid .ngold{background:#e4bc6d!important;color:#102744!important}
+.prowork .proprogress{display:flex;align-items:center;gap:10px;margin:12px 0;color:#237754;font-weight:700}
+.proprogress progress{flex:1;min-width:80px}
+.proactions{display:flex;gap:7px;flex-wrap:wrap}
+.prostatus{font-weight:650;color:#237754;font-size:14px}
+.prosteps{padding-left:22px;line-height:1.6}
+.prosteps li{padding:6px 0}
+.proreminder{border-bottom:1px solid #d9e3ed;padding:6px 0 10px}
+.proalert{background:#fff1e7!important;color:#9f2821!important;border-color:#d5a29a!important;font-weight:800}
+.studio .prowork{padding:16px;background:#fff;border-radius:16px;color:#102744}
+.studio .protoolgrid button{margin:0!important}
+@media(max-width:380px){.prochoices,.protoolgrid{grid-template-columns:1fr}}
