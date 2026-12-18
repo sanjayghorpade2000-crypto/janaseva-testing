@@ -129,3 +129,26 @@
 .gov-steps{list-style:none;counter-reset:govstep;padding:0;margin:1rem 0}
 .gov-steps li{counter-increment:govstep;position:relative;padding:.85rem .8rem .85rem 3rem;margin:.55rem 0;background:#eef2f7;border-radius:12px;line-height:1.55;overflow-wrap:anywhere}
 .gov-steps li::before{content:counter(govstep);display:flex;align-items:center;justify-content:center;position:absolute;left:.7rem;top:.85rem;width:1.7rem;height:1.7rem;border-radius:50%;background:#162640;color:white;font-weight:700;font-size:.85em}
+
+/* Digital Seva guided application — scoped to this service. */
+#sevaProPanel .govsearch [hidden],#sevaProPanel #govNoMatch[hidden]{display:none!important}
+.govsearch input{width:100%;margin-bottom:.2rem}
+#sevaProPanel .gov-focus{font-weight:700;color:#162640;margin:.35rem 0}
+#sevaProPanel .gov-stepcard{border:1px solid #d4deeb;border-left:4px solid #b99450;border-radius:14px;padding:1rem;background:#fff;margin:1rem 0}
+#sevaProPanel .gov-stepcard h4{font-size:1.15rem;margin:1rem 0 .65rem}
+#sevaProPanel .gov-stepcard p{line-height:1.65;overflow-wrap:anywhere}
+#sevaProPanel .gov-stepactions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:stretch;margin:.75rem 0}
+#sevaProPanel .gov-stepactions button{flex:1 1 auto;min-height:44px;margin:0!important;white-space:normal;overflow-wrap:anywhere}
+#sevaProPanel .gov-stepactions button:disabled{opacity:.48;cursor:not-allowed}
+#sevaProPanel .gov-stepactions button:focus-visible,#sevaProPanel .gov-docs summary:focus-visible{outline:3px solid #5072a1;outline-offset:2px}
+#sevaProPanel .gov-completed{color:#28764e;font-weight:700}
+#sevaProPanel .gov-saved{border-top:1px solid #d4deeb;margin-top:1.5rem;padding-top:1rem}
+#sevaProPanel .gov-edit,#sevaProPanel .gov-case{border:1px solid #d1dbe8;background:#f7f9fc;border-radius:12px;padding:.85rem;margin:1rem 0}
+#sevaProPanel .gov-edit label{margin:.8rem 0}
+#sevaProPanel .gov-edit input,#sevaProPanel .gov-edit select{max-width:100%;min-height:44px}
+#sevaProPanel .gov-case p{margin:.45rem 0}
+#sevaProPanel .gov-stepcard .proprogress{margin:.1rem 0 .5rem}
+#sevaProPanel .gov-steps{list-style:none}
+#sevaProPanel .gov-steps li::before{content:counter(govstep)}
+#govWizard,#govSaved{scroll-margin-top:100px}
+@media(max-width:440px){#sevaProPanel .gov-stepactions button{flex:1 1 42%}#sevaProPanel .gov-saved .nmetrics{grid-template-columns:repeat(3,minmax(0,1fr))}#sevaProPanel .gov-saved .nmetrics div{padding:.5rem;font-size:.8rem;overflow-wrap:anywhere}}
