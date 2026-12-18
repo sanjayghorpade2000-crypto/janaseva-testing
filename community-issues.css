@@ -42,3 +42,14 @@
 .ci .ci-legacy{font-size:15px}
 .ci :focus-visible{outline:3px solid #a97a25;outline-offset:3px}
 @media(max-width:420px){.ci-card{padding:15px}.ci .ci-home-tile{padding:12px}.ci .ci-choice{font-size:15px;padding:12px}}
+/* Filing guidance: compact, mobile-friendly disclosure panels. */
+.ci .ci-route{background:#edf3f8;color:#162640;padding:12px 14px;border-radius:10px;display:grid;gap:4px;margin:12px 0}
+.ci-route small{font-size:13px;color:#52627b}
+.ci .ci-guide-section{padding:0;border:1px solid #d4deea;border-radius:12px;background:#f8fafc;margin:10px 0;overflow:hidden}
+.ci .ci-guide-section>summary{cursor:pointer;padding:14px;min-height:44px;font-weight:700;line-height:1.35;color:#162640}
+.ci-guide-body{padding:0 14px 14px}
+.ci .ci-example{padding:12px;background:#fff9ea;border:1px solid #dcc58e;border-radius:10px;font-size:15px;line-height:1.5}
+.ci-example p{margin:6px 0 0}
+.ci label input:not([type=checkbox]),.ci label select,.ci label textarea{box-sizing:border-box;max-width:100%;width:100%;min-width:0}
+.ci .ci-guide-body .ci-list{margin:8px 0 13px;padding-left:1.35em;font-size:15px}
+.ci .ci-guide-body .ci-link{font-size:14px}
