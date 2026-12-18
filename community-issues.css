@@ -1,0 +1,44 @@
+/* Scoped styles: no changes to the rest of JANASEVA CONNECT */
+.ci{max-width:890px;margin:auto;color:#162640}
+.ci .hero p{color:#e5edf8;margin:.65em 0 0}
+.ci-card{background:#fff;border:1px solid #d7e0ea;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #10274409}
+.ci-card h2{font-size:clamp(20px,4.7vw,28px);margin:0 0 14px;line-height:1.35}
+.ci-card h3{margin:1.25em 0 .5em;font-size:1.1em}
+.ci .ci-muted{font-size:14px;color:#53647b;line-height:1.55}
+.ci-home-grid{display:grid;gap:10px}
+.ci .ci-home-tile{display:grid;grid-template-columns:43px 1fr;align-items:center;gap:3px 12px;text-align:left;background:#f3f6fa;color:#162640;border:1px solid #d0dbe8;border-radius:13px;padding:14px;margin:0;min-height:80px}
+.ci-home-tile span{grid-row:span 2;font-size:27px;text-align:center}
+.ci-home-tile strong{font-size:17px}
+.ci-home-tile small{color:#485c75;line-height:1.4;font-weight:400}
+.ci-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ci-stats div{background:#eef3f7;display:flex;flex-direction:column;padding:10px 6px;border-radius:10px;text-align:center;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.ci-stats strong{font-size:25px;color:#317150}
+.ci .ci-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.ci .ci-btn,.ci .ci-link{display:inline-flex;justify-content:center;align-items:center;background:#162640;color:white;border:1px solid #162640;border-radius:10px;padding:11px 14px;min-height:44px;line-height:1.35;text-align:center;font-size:15px;text-decoration:none;font-weight:600;margin:0;max-width:100%;overflow-wrap:anywhere}
+.ci .ci-gold{background:#e2bb69;color:#162640;border-color:#c8a65f}
+.ci .ci-danger{border:1px solid #d49d8b;border-left:5px solid #a74135;padding:14px;border-radius:12px;background:#fff8f4;margin:16px 0}
+.ci-danger strong{color:#8f3024}.ci-danger p{font-size:15px;margin:6px 0 12px}
+.ci .ci-danger .ci-link{background:#952e27;border-color:#952e27}
+.ci-step{font-size:14px;font-weight:700;color:#816124;margin:0 0 8px}
+.ci-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ci .ci-choice{display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:center;min-height:88px;white-space:normal;margin:0;padding:14px;text-align:left;color:#162640;background:#f3f6fa;border:1px solid #c7d4e4;border-radius:12px;overflow-wrap:anywhere}
+.ci-choice span{font-size:24px}
+.ci-selected{padding:10px;background:#eef3f8;border-radius:9px;font-weight:700}
+.ci label{font-weight:600;margin:13px 0}
+.ci label input:not([type=checkbox]),.ci label select,.ci label textarea{margin-top:6px;min-height:44px;font-size:16px;font-weight:400}
+.ci label textarea{resize:vertical}
+.ci-check{display:flex;align-items:flex-start;gap:10px;font-weight:400!important}
+.ci-check input{flex-shrink:0}
+.ci-notice{border-left:4px solid #c3a054;background:#fff8e6;padding:11px;border-radius:7px}
+.ci-list{padding-left:1.5em;line-height:1.6}.ci-list li{margin:8px 0}
+.ci-report{border:1px solid #d5dfeb;border-radius:12px;padding:14px;margin:12px 0}
+.ci-report-head{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ci-report p{margin:8px 0;overflow-wrap:anywhere}
+.ci-status{background:#edf2f7;color:#334c69;padding:5px 8px;border-radius:7px;font-size:13px;font-weight:600}
+.ci-resolved{background:#e1f2e7;color:#236343}
+.ci-due{color:#815622;font-weight:600}
+.ci-empty{padding:15px;background:#f1f5f9;border-radius:9px}
+.ci #ciError:not(:empty){color:#99332d;font-weight:600}
+.ci .ci-legacy{font-size:15px}
+.ci :focus-visible{outline:3px solid #a97a25;outline-offset:3px}
+@media(max-width:420px){.ci-card{padding:15px}.ci .ci-home-tile{padding:12px}.ci .ci-choice{font-size:15px;padding:12px}}
