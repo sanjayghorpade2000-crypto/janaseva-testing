@@ -25,3 +25,14 @@
 .we-muted{font-size:14px;color:#51627b;line-height:1.5}
 .we :focus-visible{outline:3px solid #ae8737;outline-offset:3px}
 @media(max-width:420px){.we-card{padding:14px}.we .we-tile{padding:12px;grid-template-columns:30px minmax(0,1fr) 14px;gap:4px 8px}}
+
+/* Service problem assistant */
+.we-service-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.we-service-tabs .we-btn{width:100%;min-height:54px;line-height:1.35}
+.we .we-problem{background:#fff7e4;color:#162640;border-color:#c7a85f}
+.we-problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.we-problem-grid .we-btn{width:100%;min-height:64px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.we-problem-answer{border-top:1px solid #d5dfe9;margin:18px 0 0;padding:12px 0 0;scroll-margin-top:90px}
+.we-problem-answer h3:first-child{color:#806223;font-size:1.18em}
+.we #we-complaint-draft{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:16px;line-height:1.5;resize:vertical;background:white;color:#162640;border:1px solid #c8d4e2;border-radius:9px;padding:10px}
+@media(max-width:340px){.we-problem-grid,.we-service-tabs{grid-template-columns:1fr}}
