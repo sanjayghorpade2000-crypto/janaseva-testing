@@ -116,3 +116,16 @@
 
 /* Task-first Digital Help and Family hubs */
 .simple-hub{display:grid;gap:12px}.simple-hub>.ncard{margin:0}.simple-task{display:grid!important;grid-template-columns:38px minmax(0,1fr) 18px;gap:12px;align-items:center;width:100%;text-align:left;background:#f3f6fa!important;color:#14253f!important;border:1px solid #cbd5e1!important;border-radius:14px!important;padding:14px 12px!important;margin:8px 0!important;white-space:normal}.simple-task>span:first-child{font-size:1.5rem}.simple-task strong{display:block;font-size:1.04rem;line-height:1.3}.simple-task small{display:block;font-size:.88rem;line-height:1.45;margin-top:4px;color:#475569}.simple-task>span:last-child{font-size:1.5rem;color:#8b6c28}.simple-task:focus-visible{outline:3px solid #b38932;outline-offset:2px}.simple-more{border:1px solid #d8e0e9;border-radius:12px;padding:12px;background:white;margin:10px 0}.simple-more summary{font-weight:700;cursor:pointer;min-height:30px}.simple-more[open] summary{margin-bottom:12px}.simple-entry{border:1px solid #d8e0e9;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.simple-entry label.ncheck{align-items:flex-start;display:flex;gap:10px}.simple-entry small{display:block;color:#475569;margin-top:4px}.simple-entry .done{text-decoration:line-through;color:#64748b}.dhpreview canvas{max-width:100%;height:auto;border:1px solid #d8e0e9;border-radius:8px;margin:12px 0}.simple-hub .nactions{display:flex;flex-wrap:wrap;gap:5px}.simple-hub progress{width:100%}
+
+/* Government service guide: preserve the existing task centre and tracker. */
+.gov-apply{border-top:1px solid #d5dee8;margin:1.25rem 0;padding-top:1rem}
+.gov-apply h3{margin:.25rem 0 .65rem}
+.gov-help{font-size:.93em;line-height:1.55;color:#465970}
+.gov-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.gov-links a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.gov-docs{background:#f8f3e5;border:1px solid #d6bd83;border-radius:12px;padding:.85rem;margin:1rem 0}
+.gov-docs summary{font-weight:700;cursor:pointer;min-height:44px;display:list-item;align-content:center}
+.gov-docs p{margin:.5rem 0 0}
+.gov-steps{list-style:none;counter-reset:govstep;padding:0;margin:1rem 0}
+.gov-steps li{counter-increment:govstep;position:relative;padding:.85rem .8rem .85rem 3rem;margin:.55rem 0;background:#eef2f7;border-radius:12px;line-height:1.55;overflow-wrap:anywhere}
+.gov-steps li::before{content:counter(govstep);display:flex;align-items:center;justify-content:center;position:absolute;left:.7rem;top:.85rem;width:1.7rem;height:1.7rem;border-radius:50%;background:#162640;color:white;font-weight:700;font-size:.85em}
