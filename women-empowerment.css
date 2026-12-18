@@ -1,0 +1,27 @@
+/* Scoped to Women Empowerment only. */
+.we{max-width:850px;margin:auto;color:#162640}
+.we .hero p{color:#e7edf5;margin:.6em 0 0;font-size:1em;line-height:1.5}
+.we-card{background:#fff;border:1px solid #d7e0ea;border-radius:18px;padding:18px;margin:15px 0;box-shadow:0 4px 18px #10274409}
+.we-card h2{font-size:clamp(20px,5vw,27px);line-height:1.35;margin:0 0 14px}
+.we-card h3{font-size:1.08em;margin:1em 0 .45em}
+.we-card p{font-size:16px;line-height:1.55;margin:8px 0 14px}
+.we-grid,.we-choices{display:grid;gap:10px}
+.we .we-tile{display:grid;grid-template-columns:38px minmax(0,1fr) 16px;align-items:center;gap:4px 10px;text-align:left;background:#f4f7fa;color:#162640;border:1px solid #d4dfe9;border-radius:12px;min-height:90px;padding:14px;margin:0;width:100%;white-space:normal}
+.we-tile span{grid-row:span 2;font-size:25px}.we-tile strong{font-size:17px;line-height:1.35}.we-tile small{grid-column:2;color:#50627a;font-size:14px;line-height:1.4;font-weight:400}.we-tile b{grid-column:3;grid-row:1/span 2;color:#8c6929}
+.we-actions,.we-urgent{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;align-items:center}
+.we .we-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin:0;padding:11px 14px;border:1px solid #162640;border-radius:10px;background:#162640;color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.we .we-light{background:#eaf0f7;color:#162640;border-color:#cdd9e6}.we .we-gold{background:#e3bd72;color:#162640;border-color:#c8a65c}.we .we-red{background:#93362b;color:white;border-color:#93362b}.we .we-choice{justify-content:flex-start;text-align:left;background:#f4f7fa;color:#162640;border-color:#cdd9e6;width:100%;min-height:56px}
+.we-route{background:#edf3f8;border-radius:11px;padding:13px;display:grid;gap:4px;margin:12px 0}
+.we-route small{font-size:13px;color:#50617a}.we-route strong{font-size:16px;line-height:1.45}
+.we-list{padding-left:1.35em;margin:10px 0 16px;font-size:16px;line-height:1.55}
+.we-list li{margin:9px 0;padding-left:3px}
+.we-details{border:1px solid #d6e0e9;border-radius:10px;background:#f6f8fb;padding:12px;margin:12px 0}
+.we-details summary{font-weight:700;cursor:pointer;min-height:28px}
+.we-danger{background:#fff7f3;border:1px solid #d19a91;border-left:5px solid #93362b;border-radius:10px;padding:13px;margin:10px 0 16px}.we-danger strong,.we-loss{color:#93362b}
+.we label{display:block;margin:12px 0;font-weight:600;line-height:1.4}
+.we label input{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-top:6px;min-height:46px;font-size:16px}
+.we-result{background:#edf4ef;border:1px solid #cee0d4;border-radius:10px;padding:13px;margin-top:12px}
+.we-result dl{margin:0}.we-result dt{font-size:14px;color:#50617a}.we-result dd{font-size:24px;font-weight:700;margin:2px 0 10px}.we-result p{font-size:14px;margin-bottom:0}
+.we-muted{font-size:14px;color:#51627b;line-height:1.5}
+.we :focus-visible{outline:3px solid #ae8737;outline-offset:3px}
+@media(max-width:420px){.we-card{padding:14px}.we .we-tile{padding:12px;grid-template-columns:30px minmax(0,1fr) 14px;gap:4px 8px}}
