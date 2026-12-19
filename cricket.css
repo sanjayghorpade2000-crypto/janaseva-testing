@@ -20,3 +20,13 @@
 .nc-lead{margin:0}.nc-lead summary{font-size:1.1rem;color:var(--nc-ink)}.nc-leaders{display:grid;gap:5px}.nc-leaders>div{display:flex;align-items:center;gap:9px;border-bottom:1px solid #e3e8ee;padding:8px 0}.nc-leaders>div>div{flex:1;min-width:0;overflow-wrap:anywhere}.nc-leaders small{display:block;font-size:.76rem}.nc-rank{width:27px;height:27px;display:grid;place-items:center;background:#e9eff5;border-radius:50%;font-size:.83rem}.nc-leaders b{color:var(--nc-green);font-size:1.1rem}
 .nc-onfield{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.nc-onfield>span{background:#edf3f7;border-radius:8px;padding:7px;min-width:0;overflow-wrap:anywhere;font-size:.82rem}.nc-onfield small{display:block;font-size:.87rem;color:#3c5570;font-weight:600}
 #cricketPanel .nc-more{margin-top:10px;padding:8px;box-shadow:none}
+#cricketPanel .nc-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cricketPanel .nc-tabs button{font-size:.8rem}
+.nc-caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.nc-cap{padding:13px;border:1px solid;border-radius:13px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:3px}
+.nc-orange{background:#fff1df;border-color:#efc28a;color:#79400f}.nc-purple{background:#f2eafa;border-color:#d9c5ed;color:#592c83}
+.nc-caplabel{font-weight:800;font-size:.9rem}.nc-cap>strong{font-size:1.7rem;line-height:1.2}.nc-cap small{font-size:.77rem;line-height:1.35}
+.nc-cap b{font-size:.95rem}.nc-player-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.nc-player-totals>div{background:#edf3f7;padding:8px;border-radius:9px;display:grid;align-content:space-between;gap:4px;min-width:0}
+.nc-player-totals small{font-size:.76rem;color:var(--nc-muted);overflow-wrap:anywhere}.nc-player-totals b{font-size:1.3rem;color:var(--nc-ink)}
+@media(max-width:350px){#cricketPanel .nc-tabs button{font-size:.73rem}.nc-cap{padding:9px}.nc-player-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
