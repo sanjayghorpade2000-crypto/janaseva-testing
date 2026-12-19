@@ -30,3 +30,12 @@
 .nc-player-totals>div{background:#edf3f7;padding:8px;border-radius:9px;display:grid;align-content:space-between;gap:4px;min-width:0}
 .nc-player-totals small{font-size:.76rem;color:var(--nc-muted);overflow-wrap:anywhere}.nc-player-totals b{font-size:1.3rem;color:var(--nc-ink)}
 @media(max-width:350px){#cricketPanel .nc-tabs button{font-size:.73rem}.nc-cap{padding:9px}.nc-player-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nc-start h3{margin-top:20px;border-top:1px solid var(--nc-line);padding-top:14px}
+.nc-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 15px}
+#cricketPanel .nc-mode button{background:#f5f7fa;color:var(--nc-ink);border:1px solid #c6d1de;border-radius:12px;padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:5px;min-height:74px}
+#cricketPanel .nc-mode button[aria-pressed=true]{background:#162b46;color:#fff;border:2px solid #cfa953}
+.nc-mode strong{font-size:.95rem}.nc-mode small{font-size:.75rem;font-weight:400;line-height:1.4}
+.nc-roster-box{border:1px solid #cdd8e4;background:#f5f8fb;border-radius:12px;padding:12px;margin:12px 0}
+#cricketPanel .nc-roster-box label{margin-top:0;font-size:.95rem}.nc-count{display:block;font-size:.8rem;color:#52647a;margin-top:6px}
+.nc-setup-callout{border:2px solid #cda85d;background:#fffaf0}
+#cricketPanel .nc-setup-callout .nc-primary{width:100%;background:#172940;color:#fff}
