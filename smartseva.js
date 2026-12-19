@@ -165,16 +165,6 @@ window.smartSeva={
 };
 // Preserve the existing page-render stack; use Digital Connect to prepare shared navigation.
 const before=render;
-render=function(){if(page===58){page=23;try{before()}finally{page=58}draw();return}before();if([0,11].includes(page)){
-    const main=app();
-    let host=main.querySelector('.hero,.nhero');
-    if(page===0&&host){
-      // Always introduce JANASEVA CONNECT first; keep the three existing feature cards below.
-      main.prepend(host);
-      const mission=main.querySelector('button[onclick="go(31)"]')?.closest('section.card');
-      if(mission&&mission.parentElement===main)host=mission;
-    }
-    if(host)host.insertAdjacentHTML('afterend',launch());else main.insertAdjacentHTML('afterbegin',launch())
-  }};
+render=function(){if(page===58){page=23;try{before()}finally{page=58}draw();return}before();};
 render();
 })();
