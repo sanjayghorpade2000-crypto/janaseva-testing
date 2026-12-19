@@ -1,4 +1,4 @@
-const CACHE='namma-four-services-20261219c-'+self.registration.scope;
+const CACHE='namma-four-services-20261219d-'+self.registration.scope;
 const base=self.registration.scope;
 const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js','mission.js','smart.js?v=7','heritage.js','privacy-policy.html','digital.js','studio.js?v=20261218c','enhance.js','connect360.css?v=20261218c','digital365-data.js','connect360.js?v=20261218g','qr.js','imagepdf.js','smartseva.js?v=20261218c','smartseva.css','cybershield.js','cybershield.css','qr-read.js','community-issues.js?v=20261218d','community-issues.css?v=20261218d','women-empowerment.js?v=20261218f','women-empowerment.css?v=20261218f'];
 const assets=files.map(p=>new URL(p,base).href);
