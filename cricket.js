@@ -195,6 +195,8 @@ window.cricket={
  m={teams:[a,b],o,w,i:0,innings:[[],[]],event:setup.event.trim().slice(0,60),created:editing?m.created||new Date().toISOString():new Date().toISOString(),detail:!!setup.detail,rosters:setup.detail?rosters:[],lineups:[{s:'',n:'',bowler:'',change:true},{s:'',n:'',bowler:'',change:true}]};setup={a:'',b:'',event:'',o:6,w:5,detail:true,pa:'',pb:''};view='score';update();$('cricketPanel')?.scrollIntoView({block:'start'})},
  editSetup(){if(!canEdit(m))return;setup={a:m.teams[0],b:m.teams[1],event:m.event||'',o:m.o,w:m.w,detail:true,pa:isDetailed(m)?m.rosters[0].join('\n'):'',pb:isDetailed(m)?m.rosters[1].join('\n'):''};view='edit';notice='';delivery=null;draw();$('cricketPanel')?.scrollIntoView({block:'start'})},
  cancelSetup(){if(view!=='edit')return;setup={a:'',b:'',event:'',o:6,w:5,detail:true,pa:'',pb:''};view='score';notice='';draw()},
+ mountHome(){const main=$('app');if(!main||$('nammaCricketHome'))return;const primary=main.querySelector('.home-primary');if(primary)primary.insertAdjacentHTML('afterend',cricketHome());else main.insertAdjacentHTML('beforeend',cricketHome())},
+ open(v='score'){this.tab(v);go(30)},
  tab(v){if(view==='edit')this.cancelSetup();view=['score','history','table','card','players'].includes(v)?v:'score';selected=-1;delivery=null;notice='';draw()},
  choosePlayer(role,name){if(!isDetailed(m)||ended(m)||!['s','n','bowler'].includes(role))return;const a=role==='bowler'?m.rosters[1-m.i]:eligible(m,m.i);if(name&&!a.includes(name))return;let f=m.lineups[m.i];f[role]=name;f.change=true;delivery=null;persist();draw()},
  confirmPlayers(e){e?.preventDefault();if(!isDetailed(m)||ended(m))return;let f=m.lineups[m.i];f.change=false;if(!lineupValid(m)){f.change=true;say('Choose two different eligible batters and a bowler.','ಎರಡು ವಿಭಿನ್ನ ಅರ್ಹ ಬ್ಯಾಟರ್ ಮತ್ತು ಬೌಲರ್ ಆಯ್ಕೆಮಾಡಿ.');return}delivery=null;update()},
@@ -226,5 +228,19 @@ window.cricket={
  // Backward compatibility for old scoring callers; new UI uses the typed events.
  ball(r,b,w,l){if(isDetailed(m)||!validInt(r,0,36)||!validInt(b,0,1)||!validInt(w,0,1))return;record({r,b,w,l:String(l).slice(0,24),kind:b?'legal':'wide',bat:b?r:0,charged:r})},
 };
-const old=render;render=function(){if(page===30){page=0;old();page=30;$('app').innerHTML='<section id="cricketPanel"></section>';draw()}else{old();if(page===0||page===11)$('app').insertAdjacentHTML('afterbegin','<div class="cr-entry"><button class="cr-btn" onclick="go(30)">🏏 '+t('Namma Cricket — Start scoring','ನಮ್ಮ ಕ್ರಿಕೆಟ್ — ಸ್ಕೋರಿಂಗ್ ಆರಂಭಿಸಿ')+'</button></div>')}};render();
+function cricketHome(){
+ const action=m?(m.i===1&&ended(m)?t('Finish match','ಪಂದ್ಯ ಪೂರ್ಣಗೊಳಿಸಿ'):t('Resume match','ಪಂದ್ಯ ಮುಂದುವರಿಸಿ')):t('Start a match','ಪಂದ್ಯ ಆರಂಭಿಸಿ');
+ let snapshot='';
+ if(m){
+  const s=stats(m)[m.i];
+  snapshot='<div class="nc-home-snapshot"><span>'+t('Unfinished match · on this device','ಬಾಕಿ ಪಂದ್ಯ · ಈ ಸಾಧನದಲ್ಲಿ')+'</span><strong>'+E(m.teams[0])+' vs '+E(m.teams[1])+'</strong><div>'+E(m.teams[m.i])+' · '+s.r+'/'+s.w+' <small>('+ov(s.b)+' / '+m.o+' '+t('overs','ಓವರ್')+')</small></div></div>';
+ }else if(history.length){
+  const last=history[history.length-1];
+  snapshot='<div class="nc-home-snapshot"><span>'+t('Last saved result','ಕೊನೆಯ ಉಳಿಸಿದ ಫಲಿತಾಂಶ')+'</span><strong>'+E(last.teams[0])+' vs '+E(last.teams[1])+'</strong><div>'+E(result(last))+'</div></div>';
+ }
+ return '<section id="nammaCricketHome" class="nc-home" aria-labelledby="nc-home-title"><div class="nc-home-head"><span class="nc-home-icon" aria-hidden="true">🏏</span><div><h2 id="nc-home-title">'+t('Namma Cricket','ನಮ್ಮ ಕ್ರಿಕೆಟ್')+'</h2><p>'+t('Score your matches and celebrate local players.','ನಿಮ್ಮ ಪಂದ್ಯಗಳ ಸ್ಕೋರ್ ದಾಖಲಿಸಿ, ಸ್ಥಳೀಯ ಆಟಗಾರರನ್ನು ಪ್ರೋತ್ಸಾಹಿಸಿ.')+'</p></div></div>'+snapshot+'<button type="button" class="nc-home-start" onclick="cricket.open(\'score\')">'+action+' <span aria-hidden="true">→</span></button><div class="nc-home-links">'+[
+  ['history','Results','ಫಲಿತಾಂಶ'],['table','Points table','ಅಂಕಪಟ್ಟಿ'],['players','Player records','ಆಟಗಾರರ ದಾಖಲೆ']
+ ].map(([id,en,kn])=>'<button type="button" onclick="cricket.open(\''+id+'\')">'+t(en,kn)+'</button>').join('')+'</div><p class="nc-home-note">'+t('Scores and records stay on this device.','ಸ್ಕೋರ್ ಮತ್ತು ದಾಖಲೆಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.')+'</p></section>';
+}
+const old=render;render=function(){if(page===30){page=0;old();page=30;$('app').innerHTML='<section id="cricketPanel"></section>';draw()}else old()};render();
 })();

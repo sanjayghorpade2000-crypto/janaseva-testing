@@ -1,6 +1,6 @@
-const CACHE='namma-four-services-20261220c-'+self.registration.scope;
+const CACHE='namma-four-services-20261220d-'+self.registration.scope;
 const base=self.registration.scope;
-const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js?v=20261220c','cricket.css?v=20261220c','mission.js','smart.js?v=7','heritage.js?v=20261219k','privacy-policy.html','digital.js','studio.js?v=20261218c','enhance.js','connect360.css?v=20261218c','digital365-data.js','connect360.js?v=20261218g','qr.js','imagepdf.js','smartseva.js?v=20261218c','smartseva.css','cybershield.js','cybershield.css','qr-read.js','community-issues.js?v=20261218d','community-issues.css?v=20261218d','women-empowerment.js?v=20261218f','women-empowerment.css?v=20261218f'];
+const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','jatra-poster.jpeg','cricket.js?v=20261220d','cricket.css?v=20261220d','mission.js','smart.js?v=8','heritage.js?v=20261219k','privacy-policy.html','digital.js','studio.js?v=20261218c','enhance.js','connect360.css?v=20261218c','digital365-data.js','connect360.js?v=20261218g','qr.js','imagepdf.js','smartseva.js?v=20261218c','smartseva.css','cybershield.js','cybershield.css','qr-read.js','community-issues.js?v=20261218d','community-issues.css?v=20261218d','women-empowerment.js?v=20261218f','women-empowerment.css?v=20261218f'];
 const assets=files.map(p=>new URL(p,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('namma-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
