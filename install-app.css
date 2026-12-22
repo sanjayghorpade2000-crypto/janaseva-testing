@@ -1,4 +1,4 @@
-.namma-install-card{margin:14px 0 18px;padding:14px 16px;border:1px solid #d9c18a;border-radius:17px;background:#fff;box-shadow:0 4px 16px #1027440c;color:#102744}
+.namma-install-card{margin:0 0 14px;padding:14px 16px;border:1px solid #d9c18a;border-radius:17px;background:#fff;box-shadow:0 4px 16px #1027440c;color:#102744}
 .namma-install-card[hidden],.namma-install-help[hidden]{display:none!important}
 .namma-install-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .namma-install-icon{width:52px;height:52px;flex:0 0 52px;object-fit:contain;border-radius:12px}
