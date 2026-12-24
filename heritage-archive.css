@@ -31,3 +31,5 @@
 .kg-photo-dialog p{font-size:.86rem;line-height:1.5;margin:6px 0}
 @media(min-width:720px){.kg-shell .kg-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.kg-shell .kg-preview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:350px){.kg-shell .kg-gallery,.kg-shell .kg-preview-grid{gap:8px}.kg-photo figcaption{padding:8px}}
+
+.kg-video{margin:14px 0 4px;max-width:450px;border:1px solid #dce3ec;border-radius:12px;overflow:hidden;background:#f9fafc}.kg-video video{display:block;width:100%;max-height:65vh;aspect-ratio:9/16;object-fit:contain;background:#101c2b}.kg-video figcaption{padding:10px;font-size:.86rem;font-weight:650;color:#162c45}
