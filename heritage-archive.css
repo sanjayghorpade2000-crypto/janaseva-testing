@@ -36,3 +36,5 @@
 
 /* Heritage initiative credit */
 .kg-credit{margin:22px 0 4px;padding:20px 14px;text-align:center;border-top:1px solid #dce3ec;color:#34465a;background:#f7f9fc;border-radius:0 0 12px 12px}.kg-credit p{margin:0;line-height:1.5}.kg-credit .kg-credit-project{font-size:.85rem;font-weight:650;margin-bottom:10px}.kg-credit .kg-credit-role{font-size:.78rem;color:#526476}.kg-credit strong{display:block;font-size:1.05rem;color:#142d49;margin:4px 0}.kg-credit .kg-credit-dedication{font-size:.8rem;color:#526476;margin-top:6px;font-style:italic}
+
+.kg-home-credit{margin:24px 0 14px;border:1px solid #dce3ec;border-radius:12px;background:#fffaf0;padding:20px 16px}.kg-home-credit strong{font-size:1.16rem}.kg-home-credit .kg-credit-project{color:#19334f}
